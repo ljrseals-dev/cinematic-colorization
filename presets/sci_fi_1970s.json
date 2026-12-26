@@ -1,0 +1,10 @@
+{
+  "name": "1970s_sci_fi",
+  "params": {
+    "saturation": 0.68,
+    "temperature": 0.04,
+    "shadow_cool": 0.10,
+    "contrast": 1.08
+  },
+  "description": "Muted urban palette, warm interiors, cool shadows – inspired by the atmospheric cinematography of late-1970s science-fiction cinema."
+}
