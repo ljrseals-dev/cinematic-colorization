@@ -14,6 +14,10 @@ fi
 # shellcheck disable=SC1091
 source .venv/bin/activate
 pip install -q -r requirements.txt
+
+# ---------- 1b. FETCH WEIGHTS (auditable) ----------
+echo "[weights] fetching DeOldify weights + recording SHA-256 ..."
+python src/fetch_weights.py --manifest samples/WEIGHTS_MANIFEST.txt || echo "weight fetch failed (network?)"
 pip install -q yt-dlp || true
 
 # ---------- 2. FETCH PUBLIC-DOMAIN CLIP ----------
