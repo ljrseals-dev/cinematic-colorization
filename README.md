@@ -2,7 +2,7 @@
 
 **Professional black-and-white film restoration and cinematic colorization pipeline**
 
-A practical, runnable application for converting monochrome footage into realistic, atmospheric color cinema inspired by classic 1970s science-fiction photography (e.g. *Invasion of the Body Snatchers*, 1978).
+A practical, runnable application for converting monochrome footage into realistic, atmospheric color cinema. Includes specialized support for *Invasion of the Body Snatchers* (1956, Superscope 2.00:1, film-noir aesthetic) and broader 1970s science-fiction looks.
 
 > **Important:** This is a standalone project. `IanCadle/synth-6k` is a WebGPU PBR texture synthesizer and has **no relevance** to video colorization. This repository does not depend on it.
 
@@ -13,6 +13,9 @@ A practical, runnable application for converting monochrome footage into realist
 - Basic temporal smoothing (frame-difference fusion)
 - Audio passthrough and original frame-rate preservation
 - Cinematic grading presets (1970s Sci-Fi, Film Noir, etc.)
+- **B&W still → Ken-Burns animation → cinematic LUT pipeline**
+- **Superscope 2.00:1 aware pipeline** for *Invasion of the Body Snatchers* (1956)
+- 1956 film-noir grading (cool shadows, restrained saturation, grain)
 - Export to MP4/H.264 with quality controls
 - CLI + simple Gradio UI
 
@@ -50,6 +53,39 @@ python src/colorize_pipeline.py input_bw.mp4 -o colorized.mp4 \
 python src/app_gradio.py
 ```
 
+### B&W Still → Animation → Cinematic LUT
+
+Turn a single black-and-white (or color) photograph into a short cinematic clip with camera motion and period grading:
+
+```bash
+python src/bw_anim_lut_pipeline.py input_bw.jpg \
+    -o out_frames \
+    --frames 48 --fps 24 \
+    --look sci_fi_1970s \
+    --mp4 cinematic_output.mp4
+```
+
+Options:
+- `--look teal_orange` or `sci_fi_1970s`
+- `--cube path/to/custom.cube` for a real 3D LUT
+- `--zoom-end`, `--pan-x`, `--pan-y`, `--grain`, `--vignette`
+
+### Invasion of the Body Snatchers (1956) – Superscope + Noir
+
+Specialized pipeline for the 1956 black-and-white Superscope 2.00:1 release:
+
+```bash
+python src/colorize_body_snatchers.py input_1956.mp4 \
+    -o body_snatchers_1956_color.mp4 \
+    --render-factor 21 --temporal-strength 0.35
+```
+
+- Automatically detects squeezed vs unsqueezed Superscope vs flat 1.85
+- De-squeezes **without stretching** pixels
+- Applies 1956 film-noir grade (cool shadows, warm highlights, restrained saturation)
+- Preserves original fps and audio
+- Warns and refuses to invent Superscope framing if the source is actually 1.85:1
+
 ## Project Structure
 
 ```
@@ -58,10 +94,12 @@ cinematic-colorization/
 ├── LICENSE
 ├── requirements.txt
 ├── src/
-│   ├── colorize_pipeline.py   # Main CLI pipeline
-│   ├── temporal.py            # Temporal smoothing helpers
-│   ├── grading.py             # Cinematic LUT / grading presets
-│   └── app_gradio.py          # Simple web UI
+│   ├── colorize_pipeline.py         # DeOldify video colorization CLI
+│   ├── colorize_body_snatchers.py   # 1956 Superscope + film-noir pipeline
+│   ├── superscope.py                # 2.00:1 detection & non-stretch de-squeeze
+│   ├── bw_anim_lut_pipeline.py      # B&W still → Ken-Burns → LUT
+│   ├── grading.py                   # Cinematic grading presets
+│   └── app_gradio.py                # Simple web UI
 ├── presets/
 │   └── sci_fi_1970s.json      # Example grading profile
 ├── docs/
