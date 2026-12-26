@@ -1,0 +1,10 @@
+{
+  "name": "warm_vintage",
+  "saturation": 0.72,
+  "contrast": 1.06,
+  "gamma": 1.02,
+  "shadow_tint": [3, 2, -4],
+  "highlight_tint": [12, 6, -10],
+  "grain_strength": 0.06,
+  "description": "Warm photochemical vintage look"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "body_snatchers_1956",
+  "saturation": 0.62,
+  "contrast": 1.12,
+  "gamma": 0.98,
+  "shadow_tint": [-6, 0, 12],
+  "highlight_tint": [10, 4, -8],
+  "grain_strength": 0.04,
+  "description": "1956 film-noir look for Invasion of the Body Snatchers – cool shadows, restrained saturation, warm highlights"
+}

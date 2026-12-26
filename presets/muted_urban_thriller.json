@@ -1,0 +1,10 @@
+{
+  "name": "muted_urban_thriller",
+  "saturation": 0.55,
+  "contrast": 1.12,
+  "gamma": 0.97,
+  "shadow_tint": [-6, 1, 9],
+  "highlight_tint": [5, 2, -4],
+  "grain_strength": 0.04,
+  "description": "Muted urban thriller palette"
+}

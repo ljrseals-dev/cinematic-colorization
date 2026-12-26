@@ -1,0 +1,10 @@
+{
+  "name": "film_noir_color",
+  "saturation": 0.45,
+  "contrast": 1.25,
+  "gamma": 0.95,
+  "shadow_tint": [-8, -2, 12],
+  "highlight_tint": [10, 5, -8],
+  "grain_strength": 0.05,
+  "description": "Dramatic noir with deep blacks and limited color accents"
+}
